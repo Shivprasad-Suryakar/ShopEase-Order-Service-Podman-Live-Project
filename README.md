@@ -93,7 +93,7 @@ podman-compose --version
 ## 5. Get the Project
 
 ```bash
-git clone https://github.com/<your-username>/shopease-orders.git
+git clone https://github.com/Shivprasad-Suryakar/shopease-orders.git
 cd shopease-orders
 ```
 
