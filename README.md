@@ -34,6 +34,40 @@ ShopEase is a mid-sized e-commerce company. This project builds and deploys its 
 | api | Python Flask + Gunicorn | REST API to create, list and update orders |
 | db | PostgreSQL 16 | Stores orders (schema and sample data baked into the image) |
 
+## 🏗️ 2. Project Architecture
+
+The application follows a three-tier architecture.
+
+```text
+                  CLIENT
+                    |
+                    |
+             Host Port :8080
+             Host Port :8081
+                    |
+                    ▼
+          ┌──────────────────┐
+          │     GATEWAY      │
+          │      NGINX       │
+          │    Port :80      │
+          └────────┬─────────┘
+                   |
+                   | /api/*
+                   ▼
+          ┌──────────────────┐
+          │       API        │
+          │   Flask +        │
+          │    Gunicorn      │
+          │    Port :5000    │
+          └────────┬─────────┘
+                   |
+                   ▼
+          ┌──────────────────┐
+          │     DATABASE     │
+          │   PostgreSQL 16  │
+          │    Port :5432    │
+          └──────────────────┘
+```
 
 ## 3. API Endpoints
 
