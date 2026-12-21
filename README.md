@@ -1,6 +1,15 @@
 # 🛒 ShopEase Order Service – Podman Live Project
 
-**Technologies:** Podman | Podman Compose | Kubernetes YAML | Python Flask | Gunicorn | PostgreSQL 16 | Nginx
+### Containerfile | Podman Compose | Kubernetes Pod YAML
+
+![Podman](https://img.shields.io/badge/Container-Podman-purple?logo=podman)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL_16-blue?logo=postgresql)
+![Python](https://img.shields.io/badge/Backend-Python_3.12-yellow?logo=python)
+![Nginx](https://img.shields.io/badge/Proxy-Nginx-green?logo=nginx)
+![Kubernetes](https://img.shields.io/badge/Orchestration-Kubernetes_YAML-blue?logo=kubernetes)
+![Platform](https://img.shields.io/badge/Platform-Linux-orange?logo=linux)
+
+---
 
 ## 1. Project Overview
 
