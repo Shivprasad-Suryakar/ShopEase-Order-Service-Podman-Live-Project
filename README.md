@@ -240,37 +240,176 @@ This is why service addresses are read from environment variables instead of bei
 - Labels, and runtime configuration through Nginx templates.
 - Only the gateway publishes a port; the API and database are not exposed to the host.
 
-## 12. Troubleshooting
 
-| Problem | What to check |
-|---|---|
-| Container not starting | `podman ps -a`, then `podman logs <container-name>` |
-| Database connection failure | `podman-compose logs db` and `logs api`; check DB environment variables |
-| Port already in use | `ss -tulnp` to see what is using 8080 or 8081 |
-| Image not found | `podman images`, then rebuild from its Containerfile |
-| Pod deployment failure | `podman pod ps`, `podman ps -a`, `podman pod logs shopease-orders` |
+## 🔄 10. Development-to-Staging Workflow
 
-## 13. Hands-on Exercises
+The same container images are reused in both environments.
 
-1. **Order filtering:** add `GET /api/orders?status=SHIPPED`, build API image 1.1 and update the staging deployment.
-2. **Kubernetes Secrets:** store the database password in a Secret and reference it from the Pod YAML.
-3. **Readiness probe:** add a `readinessProbe` on `/api/health` to the API container.
-4. **Podman Quadlet:** run the Pod as a systemd service with a `.kube` file so it starts on boot.
+```text
+       APPLICATION SOURCE
+                |
+                ▼
+       CONTAINERFILE BUILD
+                |
+                ▼
+        PODMAN IMAGES
+                |
+                ▼
+       ┌─────────────────┐
+       │  DEVELOPMENT    │
+       │  PODMAN COMPOSE │
+       │  Port: 8080     │
+       └────────┬────────┘
+                |
+                | Same Images
+                ▼
+       ┌─────────────────┐
+       │     STAGING     │
+       │   PODMAN KUBE   │
+       │   Port: 8081    │
+       └────────┬────────┘
+                |
+                ▼
+         APPLICATION TESTING
+```
 
-## 14. Limitations
+### Why This Approach?
 
-- No persistent volume: data is lost when the database container is removed.
-- Demo database credentials are written in plain text in the configuration files.
-- No monitoring or centralized logging.
-
-## 15. Future Enhancements
-
-PostgreSQL persistent storage, Kubernetes Secrets, Prometheus and Grafana monitoring, centralized logging, CI/CD integration, image vulnerability scanning, and deployment on OpenShift or GKE.
-
-## 16. Learning Outcomes
-
-Image building with Containerfiles, multi-container setup with Podman Compose, Kubernetes Pod YAML, container networking, reverse proxy configuration, rootless container security, troubleshooting, and reusing images across environments.
+- Reduces environment inconsistencies.
+- Avoids unnecessary image rebuilding.
+- Makes application promotion easier.
+- Separates application images from environment configuration.
+- Introduces Kubernetes-compatible deployment workflows.
 
 ---
 
-⭐ If you find this project useful, consider starring the repository!
+## 🧪 11. Additional Podman Features
+
+### Kubernetes YAML Generation
+
+The project also explores generating Kubernetes-style YAML from an existing Pod.
+
+This helps developers understand the relationship between running Podman containers and Kubernetes configuration.
+
+### YAML Comparison
+
+The generated configuration can be compared with the original Pod YAML to understand additional fields introduced by Podman.
+
+---
+
+## 📚 12. Hands-on Exercises
+
+The following exercises can be completed to extend the project.
+
+### Exercise 1: Order Filtering
+
+Add the ability to filter orders based on their status.
+
+- Introduce a status query parameter.
+- Test filtering for shipped orders.
+- Rebuild the API image with version 1.1.
+- Deploy the updated image.
+
+### Exercise 2: Kubernetes Secrets
+
+Improve database credential management.
+
+- Create a Kubernetes Secret.
+- Store the database password securely.
+- Reference the Secret from the Pod configuration.
+
+### Exercise 3: Readiness Probe
+
+Implement an application readiness check.
+
+- Configure a readiness probe.
+- Use the API health endpoint.
+- Verify application readiness.
+
+### Exercise 4: Systemd Integration
+
+Configure automatic application startup.
+
+- Explore Podman Quadlet.
+- Create a `.kube` configuration.
+- Configure the application as a systemd-managed service.
+- Verify startup after reboot.
+
+---
+
+## ⚠️ 13. Limitations and Future Improvements
+
+### Current Limitations
+
+- No persistent database volume is configured.
+- Database data can be lost when containers are removed.
+- Database credentials are defined through environment variables.
+- No automated monitoring is configured.
+- No centralized logging is configured.
+- No automated image vulnerability scanning is included.
+
+### Future Enhancements
+
+- Add persistent PostgreSQL storage.
+- Implement Kubernetes Secrets.
+- Integrate Prometheus and Grafana.
+- Implement centralized logging.
+- Add automated CI/CD pipelines.
+- Introduce container image scanning.
+- Add application readiness and liveness checks.
+- Deploy the application to OpenShift or GKE.
+
+---
+
+## 🎓 14. Key Learning Outcomes
+
+After completing this project, learners should understand:
+
+- How to create container images using Containerfiles.
+- How to build and manage images using Podman.
+- How to deploy multi-container applications using Podman Compose.
+- How to deploy applications using Kubernetes Pod YAML.
+- How containers communicate in different networking environments.
+- How to implement non-root container execution.
+- How to expose services securely.
+- How to reuse container images across environments.
+- How Podman integrates with Kubernetes-compatible workflows.
+- How to extend containerized applications with persistent storage and secrets.
+
+---
+
+## 🏁 15. Conclusion
+
+The ShopEase Order Service project demonstrates a practical approach to containerizing and deploying a multi-tier e-commerce application using Podman.
+
+It covers the complete workflow from image building to local development and staging deployment.
+
+By using the same container images with different runtime configurations, the project demonstrates an effective approach to environment consistency and application portability.
+
+**This project provides hands-on experience with modern container technologies, Linux administration, application networking, security practices, and Kubernetes-compatible deployment workflows.**
+
+---
+
+## 👨‍💻 Project Information
+
+**Project Name:** ShopEase Order Service – Podman Live Project
+
+**Technologies Used:**
+- Podman
+- Podman Compose
+- Kubernetes YAML
+- Python
+- Flask
+- Gunicorn
+- PostgreSQL 16
+- Nginx
+- Linux
+
+**Project Type:** Containerization and Deployment
+
+**Environment:** Local Development and Staging
+
+---
+
+⭐ **If you find this project useful, consider starring the repository!**
+
