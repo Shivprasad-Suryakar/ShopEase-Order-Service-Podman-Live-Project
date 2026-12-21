@@ -27,17 +27,13 @@ ShopEase is a mid-sized e-commerce company. This project builds and deploys its 
 - **Develop:** the full stack runs locally with podman-compose.
 - **Stage:** the same images run as a single Pod with `podman kube play`. The same YAML style can later be reused on OpenShift or GKE.
 
-## 2. Architecture
 
-```text
-          host :8080 (compose)  /  host :8081 (pod)
-                         |
-                  NGINX GATEWAY  :80
-                         |  /api/*
-                    FLASK API    :5000
-                         |
-                    POSTGRESQL   :5432
-```
+| Component | Technology | Role |
+|---|---|---|
+| gateway | Nginx | Reverse proxy, the only public entry point |
+| api | Python Flask + Gunicorn | REST API to create, list and update orders |
+| db | PostgreSQL 16 | Stores orders (schema and sample data baked into the image) |
+
 
 ## 3. API Endpoints
 
