@@ -6,7 +6,6 @@ CREATE TABLE IF NOT EXISTS orders (
     status     VARCHAR(20)  NOT NULL DEFAULT 'PLACED',
     created_at TIMESTAMP    NOT NULL DEFAULT NOW()
 );
-ShopEase Order Service – Podman Live Project
 INSERT INTO orders (customer, item, quantity, status) VALUES
   ('Asha Rao',      'Wireless Mouse',      2, 'SHIPPED'),
   ('Vikram Shah',   'Mechanical Keyboard', 1, 'PACKED'),
