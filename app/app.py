@@ -36,11 +36,14 @@ def get_order(order_id):
 @app.post("/api/orders")
 def create_order():
     data = request.get_json(silent=True) or {}
+
     missing = [f for f in ("customer", "item", "quantity") if f not in data]
+
     if missing:
         return jsonify(error=f"missing fields: {', '.join(missing)}"), 400
+
     with get_conn() as conn, conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-         cur.execute(
+        cur.execute(
             "INSERT INTO orders (customer, item, quantity) VALUES (%s, %s, %s) "
             "RETURNING id, customer, item, quantity, status",
             (data["customer"], data["item"], int(data["quantity"])),
