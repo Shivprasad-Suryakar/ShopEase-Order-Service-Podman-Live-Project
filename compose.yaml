@@ -1,34 +1,37 @@
-# Local development stack - run with: podman-compose up -d --build
+
+# Local development stack
 services:
   db:
     build: ./db
     image: localhost/shopease-order-db:1.0
     container_name: shopease-db
     environment:
-Page 4
-ShopEase Order Service – Podman Live Project
       POSTGRES_DB: orders
       POSTGRES_USER: shopease
       POSTGRES_PASSWORD: shopease123
+    restart: unless-stopped
+
   api:
     build: ./app
     image: localhost/shopease-order-api:1.0
     container_name: shopease-api
     environment:
-      DB_HOST: db            # compose service name
+      DB_HOST: db
       DB_NAME: orders
       DB_USER: shopease
       DB_PASSWORD: shopease123
     depends_on:
       - db
     restart: on-failure
+
   gateway:
     build: ./nginx
     image: localhost/shopease-gateway:1.0
     container_name: shopease-gateway
     environment:
-      API_HOST: api          # compose service name
+      API_HOST: api
     ports:
       - "8080:80"
     depends_on:
       - api
+    restart: unless-stopped
