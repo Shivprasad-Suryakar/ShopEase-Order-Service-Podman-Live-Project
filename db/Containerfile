@@ -1,6 +1,9 @@
-# ---------- Database image with schema + seed data baked in ---------
+# Database image with schema + seed data
 FROM docker.io/library/postgres:16-alpine
+
 LABEL app="shopease-order-db" version="1.0"
-# Any .sql file here runs automatically on first start
-COPY init.sql /docker-entrypoint-initdb.d/01-init.sql
+
+# Copy SQL file with readable permissions
+COPY --chmod=644 init.sql /docker-entrypoint-initdb.d/01-init.sql
+
 EXPOSE 5432
