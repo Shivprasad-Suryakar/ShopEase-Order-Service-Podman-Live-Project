@@ -1,0 +1,18 @@
+root@controlplane:~/ShopEase-Order-Service-Podman-Live-Project$ curl http://localhost:8080/api/health
+{"database":"connected","status":"ok"}
+
+root@controlplane:~/ShopEase-Order-Service-Podman-Live-Project$ curl http://localhost:8080/api/orders
+[{"customer":"Asha Rao","id":1,"item":"Wireless Mouse","quantity":2,"status":"SHIPPED"},{"customer":"Vikram Shah","id":2,"item":"Mechanical Keyboard","quantity":1,"status":"PACKED"},{"customer":"Neha Kulkarni","id":3,"item":"USB-C Hub","quantity":3,"status":"PLACED"},{"customer":"Shivprasad","id":4,"item":"Laptop","quantity":1,"status":"SHIPPED"},{"customer":"Rahul Mehta","id":5,"item":"Laptop Stand","quantity":1,"status":"PLACED"}]
+
+root@controlplane:~/ShopEase-Order-Service-Podman-Live-Project$ curl http://localhost:8080/api/orders/1
+{"customer":"Asha Rao","id":1,"item":"Wireless Mouse","quantity":2,"status":"SHIPPED"}
+
+root@controlplane:~/ShopEase-Order-Service-Podman-Live-Project$ curl -X POST http://localhost:8080/api/orders \
+  -H "Content-Type: application/json" \
+  -d '{"customer":"Rahul Mehta","item":"Laptop Stand","quantity":1}'
+{"customer":"Rahul Mehta","id":6,"item":"Laptop Stand","quantity":1,"status":"PLACED"}
+ 
+root@controlplane:~/ShopEase-Order-Service-Podman-Live-Project$ curl -X PATCH http://localhost:8080/api/orders/4 \
+  -H "Content-Type: application/json" \
+  -d '{"status":"SHIPPED"}'
+{"customer":"Shivprasad","id":4,"item":"Laptop","quantity":1,"status":"SHIPPED"}
